@@ -1,6 +1,6 @@
-# 🛡️ Pashov Skills Telegram Bot
+# 🛡️ Lotusy Skills Telegram Bot
 
-A Telegram bot that serves as a gateway to the [Pashov Audit Group Skills](https://github.com/pashov/skills) — AI-powered Solidity security tools.
+A Telegram bot that serves as a gateway to the [Lotusy Audit Group Skills](https://github.com/Lotusy/skills) — AI-powered Solidity security tools.
 
 ## Features
 
@@ -9,7 +9,7 @@ A Telegram bot that serves as a gateway to the [Pashov Audit Group Skills](https
 - 🔐 **Solidity security scanner** — paste Solidity code and get a rule-based vulnerability scan
 - 📦 **Installation guide** — step-by-step instructions for using the skills with AI coding assistants
 - 🔄 **Version checker** — check the latest version of each skill from the GitHub repo
-- 🏢 **About** — information about the Pashov Audit Group
+- 🏢 **About** — information about the Lotusy Audit Group
 
 ## Commands
 
@@ -22,7 +22,7 @@ A Telegram bot that serves as a gateway to the [Pashov Audit Group Skills](https
 | `/audit <code>` | Scan Solidity code for common vulnerabilities |
 | `/install` | Installation instructions for the skills |
 | `/version` | Check latest skill versions |
-| `/about` | About the Pashov Audit Group |
+| `/about` | About the Lotusy Audit Group |
 
 ## Project Structure
 
@@ -72,7 +72,7 @@ python -m unittest test_bot.py
 cd telegram-skill-bot
 git init
 git add .
-git commit -m "Initial commit: Pashov skills Telegram bot"
+git commit -m "Initial commit: Lotusy skills Telegram bot"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/telegram-skill-bot.git
 git push -u origin main
@@ -112,7 +112,7 @@ GitHub can't run a bot 24/7 (Actions jobs are short-lived), so the standard free
 
 ## How it works
 
-- The bot fetches skill metadata and versions directly from the [pashov/skills](https://github.com/pashov/skills) GitHub repository.
+- The bot fetches skill metadata and versions directly from the [Lotusy/skills](https://github.com/Lotusy/skills) GitHub repository.
 - The `/audit` command runs a rule-based heuristic scan for common Solidity vulnerability patterns (reentrancy, tx.origin, delegatecall, selfdestruct, etc.).
 - `SkillStore` saves each user's skills to `skills.json` (or the path in `SKILLS_DATA_FILE`).
 - On Render, data is stored on a persistent disk mounted at `/data` so skills survive redeploys.
@@ -126,7 +126,7 @@ The `/audit` command detects these common vulnerability patterns:
 - **MEDIUM**: Unchecked External Call, Integer Overflow/Underflow, Denial of Service (Gas Limit), Unchecked Return Value, Unchecked Array Length
 - **LOW**: Timestamp Dependence, Block Number Dependence, Hardcoded Address, Floating Pragma
 
-> ⚠️ This is a heuristic scan and not a substitute for a professional audit. For full audits, use the [Solidity Auditor](https://github.com/pashov/skills) skill.
+> ⚠️ This is a heuristic scan and not a substitute for a professional audit. For full audits, use the [Solidity Auditor](https://github.com/Lotusy/skills) skill.
 
 ## License
 
