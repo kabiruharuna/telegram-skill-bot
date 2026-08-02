@@ -1,24 +1,35 @@
-# 🤖 Telegram Skill Bot
+# 🛡️ Pashov Skills Telegram Bot
 
-A Telegram bot that lets you **add, remove, and list your skills** — perfect for tracking what you know or what you're learning.
+A Telegram bot that serves as a gateway to the [Pashov Audit Group Skills](https://github.com/pashov/skills) — AI-powered Solidity security tools.
 
 ## Features
 
-- `/add <skill>` — add a skill (e.g. `/add Python`)
-- `/remove <skill>` — remove a skill
-- `/skills` — list all your skills
-- `/help` — show commands
-- Skills are stored **per user** and persist across restarts (JSON file)
-- Unit tests included
-- CI via GitHub Actions
-- Ready to deploy on **free** hosting (Render)
+- 📚 **Browse skills** — list all available skills (Fizz, Solidity Auditor, X-Ray) with versions and descriptions
+- 🔍 **Skill details** — get trigger phrases, install instructions, and overviews for each skill
+- 🔐 **Solidity security scanner** — paste Solidity code and get a rule-based vulnerability scan
+- 📦 **Installation guide** — step-by-step instructions for using the skills with AI coding assistants
+- 🔄 **Version checker** — check the latest version of each skill from the GitHub repo
+- 🏢 **About** — information about the Pashov Audit Group
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `/start` | Welcome message and command list |
+| `/help` | Show help |
+| `/skills` | List all available skills with versions |
+| `/skill <name>` | Get details about a specific skill (fizz, solidity-auditor, x-ray) |
+| `/audit <code>` | Scan Solidity code for common vulnerabilities |
+| `/install` | Installation instructions for the skills |
+| `/version` | Check latest skill versions |
+| `/about` | About the Pashov Audit Group |
 
 ## Project Structure
 
 ```
 telegram-skill-bot/
 ├── bot.py                 # The bot itself
-├── test_bot.py            # Unit tests for the skill store
+├── test_bot.py            # Unit tests for skill store & Solidity scanner
 ├── requirements.txt       # Python dependencies
 ├── Dockerfile             # Container image (for Render)
 ├── render.yaml            # One-click Render deployment config
@@ -44,7 +55,10 @@ export TELEGRAM_BOT_TOKEN="YOUR_TOKEN_HERE"   # Windows: set TELEGRAM_BOT_TOKEN=
 python bot.py
 ```
 
-Then open your bot in Telegram and try `/add Python`, `/add Docker`, `/skills`.
+Then open your bot in Telegram and try:
+- `/skills` — list all available skills
+- `/skill fizz` — get details about the Fizz skill
+- `/audit function withdraw(uint amount) public { msg.sender.call{value: amount}(""); }` — scan Solidity code
 
 Run the tests:
 
@@ -58,7 +72,7 @@ python -m unittest test_bot.py
 cd telegram-skill-bot
 git init
 git add .
-git commit -m "Initial commit: Telegram skill bot"
+git commit -m "Initial commit: Pashov skills Telegram bot"
 git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/telegram-skill-bot.git
 git push -u origin main
@@ -98,9 +112,21 @@ GitHub can't run a bot 24/7 (Actions jobs are short-lived), so the standard free
 
 ## How it works
 
+- The bot fetches skill metadata and versions directly from the [pashov/skills](https://github.com/pashov/skills) GitHub repository.
+- The `/audit` command runs a rule-based heuristic scan for common Solidity vulnerability patterns (reentrancy, tx.origin, delegatecall, selfdestruct, etc.).
 - `SkillStore` saves each user's skills to `skills.json` (or the path in `SKILLS_DATA_FILE`).
 - On Render, data is stored on a persistent disk mounted at `/data` so skills survive redeploys.
 - The bot uses long polling — no public URL or webhook needed.
+
+## Solidity Scanner Patterns
+
+The `/audit` command detects these common vulnerability patterns:
+
+- **HIGH**: Reentrancy, tx.origin Authentication, Delegatecall, Selfdestruct, Uninitialized Storage Pointer, Unprotected Withdrawal
+- **MEDIUM**: Unchecked External Call, Integer Overflow/Underflow, Denial of Service (Gas Limit), Unchecked Return Value, Unchecked Array Length
+- **LOW**: Timestamp Dependence, Block Number Dependence, Hardcoded Address, Floating Pragma
+
+> ⚠️ This is a heuristic scan and not a substitute for a professional audit. For full audits, use the [Solidity Auditor](https://github.com/pashov/skills) skill.
 
 ## License
 
