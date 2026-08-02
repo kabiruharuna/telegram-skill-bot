@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: telegram-skill-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: SKILLS_DATA_FILE
+        value: /data/skills.json
+    disk:
+      name: skills-data
+      mountPath: /data
+      sizeGB: 1
